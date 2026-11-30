@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<!-- Indica que el documento utiliza HTML5 -->
+<html lang="es">
+<head>
+    <!-- Configuración general de la página -->
+    <meta charset="UTF-8">
+    <!-- Permite mostrar tildes, ñ y caracteres especiales -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Adapta la página a celulares, tablets y computadoras -->
+    <title>Calculadora Sencilla - BTH Santa Clara</title>
+
+    <style>
+        /* ESTILOS GENERALES DE LA PÁGINA */
+        body {
+            background: linear-gradient(135deg, #071b35, #173c60);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 25px;
+            margin: 0;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        /* TARJETA PRINCIPAL DE LA CALCULADORA */
+        .contenedor {
+            background-color: #ffffff;
+            width:  min(390px, 92%);
+            margin: 20px auto;
+            padding: 25px;
+            border: 4px solid #c89543;
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            box-sizing: border-box;
+        }
+
+        /* IMAGEN DEL LOGOTIPO */
+        img {
+            width: 145px;
+            height: 145px;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        /* TÍTULO PRINCIPAL */
+        h1 {
+            color: #0b2948;
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        /* TEXTO DE INDICACIÓN */
+        p {
+            color: #333333;
+        }
+
+        /* CAMPOS PARA INGRESAR LOS NÚMEROS */
+        input {
+            padding: 12px;
+            margin: 8px 0;
+            width: 90%;
+            font-size: 18px;
+            border: 2px solid #c89543;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        /* BOTONES DE LAS OPERACIONES */
+        button {
+            background-color: #0b2948;
+            color: white;
+            padding: 12px 14px;
+            margin: 5px 3px;
+            border: 2px solid #c89543;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        /* CAMBIO DE COLOR AL PASAR EL MOUSE */
+        button:hover {
+            background-color: #c89543;
+            color: #071b35;
+        }
+
+        /* ESPACIO DONDE APARECE EL RESULTADO */
+        #resultado {
+            color: #0b6b3a;
+            font-size: 23px;
+            font-weight: bold;
+            min-height: 28px;
+        }
+
+        /* PIE DE PÁGINA */
+        .pie {
+            color: #e9d3ad;
+            font-size: 13px;
+            margin-top: 18px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="contenedor">
+
+        <!-- MUESTRA EL LOGO GUARDADO COMO logo.jpg -->
+        <img src="logo.jpg" alt="Logotipo BTH Santa Clara Cuevo">
+
+        <!-- TÍTULO DE LA CALCULADORA -->
+        <h1>Calculadora Sencilla</h1>
+          <h1>LAURA MARQUEZ SUBELZA</h1>
+ <h1>5TO. DE SECUNDARIA </h1>
+
+        <!-- INDICACIÓN PARA EL USUARIO -->
+        <p>Ingrese dos números:</p>
+
+        <!-- CAMPO PARA INGRESAR EL PRIMER NÚMERO -->
+        <input type="number" id="numero1" placeholder="Primer número">
+
+        <!-- CAMPO PARA INGRESAR EL SEGUNDO NÚMERO -->
+        <input type="number" id="numero2" placeholder="Segundo número">
+
+        <!-- INDICACIÓN PARA ELEGIR UNA OPERACIÓN -->
+        <h3>Seleccione una operación:</h3>
+
+        <!-- CADA BOTÓN EJECUTA UNA FUNCIÓN DE JAVASCRIPT -->
+        <button onclick="sumar()">Sumar (+)</button>
+        <button onclick="restar()">Restar (-)</button>
+        <button onclick="multiplicar()">Multiplicar (*)</button>
+        <button onclick="dividir()">Dividir (/)</button>
+
+        <!-- TÍTULO Y ESPACIO PARA MOSTRAR EL RESULTADO -->
+        <h2>Resultado:</h2>
+        <p id="resultado">Aquí aparecerá el resultado</p>
+    </div>
+
+    <!-- INICIO DEL CÓDIGO JAVASCRIPT -->
+    <script>
+        // FUNCIÓN QUE LEE Y VALIDA LOS DOS NÚMEROS
+        function obtenerNumeros() {
+            // Obtiene el contenido del primer campo y lo convierte en número
+            let n1 = parseFloat(document.getElementById("numero1").value);
+
+            // Obtiene el contenido del segundo campo y lo convierte en número
+            let n2 = parseFloat(document.getElementById("numero2").value);
+
+            // Verifica si falta algún número o si el dato no es válido
+            if (isNaN(n1) || isNaN(n2)) {
+                // Muestra un mensaje de advertencia en la página
+                document.getElementById("resultado").innerHTML =
+                    "Ingrese los dos números";
+
+                // Devuelve null para indicar que no se puede continuar
+                return null;
+            }
+
+            // Devuelve ambos números en un arreglo
+            return [n1, n2];
+        }
+
+        // FUNCIÓN PARA SUMAR
+        function sumar() {
+            // Obtiene los números ingresados
+            let numeros = obtenerNumeros();
+
+            // Si los datos no son válidos, detiene la operación
+            if (numeros === null) return;
+
+            // Suma el primer número con el segundo
+            let resultado = numeros[0] + numeros[1];
+
+            // Envía el resultado para mostrarlo en pantalla
+            mostrarResultado(resultado);
+        }
+
+        // FUNCIÓN PARA RESTAR
+        function restar() {
+            // Obtiene los números ingresados
+            let numeros = obtenerNumeros();
+
+            // Comprueba que los datos sean válidos
+            if (numeros === null) return;
+
+            // Resta el segundo número al primero
+            let resultado = numeros[0] - numeros[1];
+
+            // Muestra el resultado
+            mostrarResultado(resultado);
+        }
+
+        // FUNCIÓN PARA MULTIPLICAR
+        function multiplicar() {
+            // Obtiene los números ingresados
+            let numeros = obtenerNumeros();
+
+            // Comprueba que los datos sean válidos
+            if (numeros === null) return;
+
+            // Multiplica ambos números
+            let resultado = numeros[0] * numeros[1];
+
+            // Muestra el resultado
+            mostrarResultado(resultado);
+        }
+
+        // FUNCIÓN PARA DIVIDIR
+        function dividir() {
+            // Obtiene los números ingresados
+            let numeros = obtenerNumeros();
+
+            // Comprueba que los datos sean válidos
+            if (numeros === null) return;
+
+            // Evita realizar una división entre cero
+            if (numeros[1] === 0) {
+                document.getElementById("resultado").innerHTML =
+                    "No se puede dividir entre cero";
+                return;
+            }
+
+            // Divide el primer número entre el segundo
+            let resultado = numeros[0] / numeros[1];
+
+            // Muestra el resultado
+            mostrarResultado(resultado);
+        }
+
+        // FUNCIÓN GENERAL PARA MOSTRAR CUALQUIER RESULTADO
+        function mostrarResultado(valor) {
+            // Busca el párrafo con id resultado y coloca allí el valor calculado
+            document.getElementById("resultado").innerHTML = valor;
+        }
+    </script>
+    <!-- FIN DEL CÓDIGO JAVASCRIPT -->
+
+    <!-- PIE DE PÁGINA -->
+    <div class="pie">BTH Informática · Unidad Educativa Santa Clara de Cuevo</div>
+</body>
+</html>
